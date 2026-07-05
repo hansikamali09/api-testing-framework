@@ -1,0 +1,32 @@
+{
+  "user_schema": {
+    "type": "object",
+    "required": ["id", "name", "email", "role"],
+    "properties": {
+      "id":    { "type": "integer" },
+      "name":  { "type": "string", "minLength": 1 },
+      "email": { "type": "string", "pattern": "^[\\w.+-]+@[\\w-]+\\.[a-z]{2,}$" },
+      "role":  { "type": "string", "enum": ["admin", "user", "readonly"] }
+    }
+  },
+  "task_schema": {
+    "type": "object",
+    "required": ["id", "title", "status", "assignee"],
+    "properties": {
+      "id":       { "type": "integer" },
+      "title":    { "type": "string", "minLength": 1 },
+      "status":   { "type": "string", "enum": ["pending", "in_progress", "completed", "blocked"] },
+      "assignee": { "type": "string", "minLength": 1 },
+      "priority": { "type": "string", "enum": ["low", "medium", "high"] }
+    }
+  },
+  "error_schema": {
+    "type": "object",
+    "required": ["error", "message"],
+    "properties": {
+      "error":   { "type": "string" },
+      "message": { "type": "string" },
+      "code":    { "type": "integer" }
+    }
+  }
+}
